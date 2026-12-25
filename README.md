@@ -8,9 +8,9 @@ Hex Lens reads an 11×11 Matiks Hex board and suggests moves in a Chrome side pa
 
 ## See Hex Lens in action
 
-![Full-window demo with an 11×11 practice board on the left and the Hex Lens panel recommending F6 on the right](./hexlens-window.png)
+![Live Matiks Hex board beside Hex Lens showing 47 stones and highlighting F1 for Pink](./hexlens-matiks.png)
 
-*Full-window demo using a local practice board and the Hex Lens 2.7.1 panel in manual mode.*
+*In this Matiks game, Hex Lens recommends **F1** for Pink because it creates two winning threats at **K2** and **K3**.*
 
 ### Reading the recommendation
 
