@@ -20,6 +20,22 @@ The yellow cell marks the recommended move. In these two manual examples, Pink c
 | :---: | :---: |
 | ![Hex Lens with Pink selected and F6 highlighted to complete the left-to-right connection](./hexlens-pink.png) | ![Hex Lens with Green selected and F6 highlighted to block Pink’s connection](./hexlens-green.png) |
 
+## From 1,200 to 3,401 in three days
+
+I used **KataHex recommendations and Auto Play** during my ranked climb on Matiks. In three days, my rating went from **1,200 to 3,401**, a gain of **2,201 points**.
+
+I started Hex Lens because I loved playing Hex and wanted something like the chess engines I’d seen. I had one question after a close loss. Which move did I miss?
+
+The first challenge was getting the board into a side panel before the clock ran down. Then Matiks moved from 9×9 to 11×11, so I had to update the scanner and the engine. Once the panel could follow a game, I could see why some of my blocks came too late. I’d close one gap and my opponent would finish through another. The F1 screenshot above shows the same idea from the winning side.
+
+I connected KataHex to my GPU for move recommendations and added Auto Play to make moves for me. Getting it to handle a full game took more work than I expected. It had to read my colour from the badge, wait for my turn and pick up the position again after a disconnect.
+
+One rule even changed how I wanted the engine to open. Green moves first, but the second player can swap colours after that move. When Hex Lens opened at F6, my opponent could take the centre stone just by swapping. That’s why version 2.7.1 opens at D6 and takes the swap when the opponent opens at F6.
+
+When I took this screenshot on December 25, 2026, my account was **#1 worldwide on the [Matiks Global Strategy leaderboard](https://matiks.com/leaderboard?tab=GLOBAL&category=STRATEGY)**. The screenshot shows **3,402**, one point above the three-day milestone.
+
+![Matiks Global Strategy leaderboard on December 25, 2026 showing abhishek468 in first place with 3,402 points](./matiks-leaderboard.png)
+
 ## Before you start
 
 You need 64-bit Windows and Google Chrome. GPU analysis also requires an OpenCL-compatible GPU and its drivers. You can use basic local analysis without setting up the GPU helper.
