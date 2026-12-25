@@ -1,46 +1,65 @@
-# Hex Lens
+<h1 align="center">🏆 World Rank #1 on Matiks · Global Strategy</h1>
 
-[**Download Hex Lens 2.7.1 for Windows x64 (139 MB)**](https://github.com/Abhishek113212/HexLens/releases/download/v2.7.1/HexLens-2.7.1-Windows-x64.zip) · [Release notes](https://github.com/Abhishek113212/HexLens/releases/tag/v2.7.1)
+<p align="center">
+  <strong>Hex Lens</strong> · An 11×11 Hex analysis panel for Chrome<br>
+  I reached first place using <strong>KataHex recommendations and Auto Play</strong>.
+</p>
 
-Hex Lens reads an 11×11 Matiks Hex board and suggests moves in a Chrome side panel. Pink connects left to right. Green connects top to bottom. Use move assistance and automation only where permitted.
+<p align="center">
+  <img src="./matiks-leaderboard.png" width="650" alt="Matiks Global Strategy podium showing abhishek468 in first place with a rating of 3,402">
+  <br>
+  <sub><a href="https://matiks.com/leaderboard?tab=GLOBAL&amp;category=STRATEGY">Matiks Global Strategy</a> · December 25, 2026 · Rating at capture <strong>3,402</strong></sub>
+</p>
 
-**Choose the download above for a complete installation.** It includes the Chrome extension, KataHex OpenCL engine, hex27x3 model weights and portable Node.js. GitHub’s green **Code → Download ZIP** button downloads source code only.
+<p align="center">
+  <strong>1,200 → 3,401</strong> &nbsp; · &nbsp; <strong>+2,201 rating points</strong> &nbsp; · &nbsp; <strong>3 days</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Abhishek113212/HexLens/releases/download/v2.7.1/HexLens-2.7.1-Windows-x64.zip"><strong>Download Hex Lens 2.7.1 for Windows x64 (139 MB)</strong></a><br>
+  <a href="#see-hex-lens-in-action">Screenshots</a> &nbsp; · &nbsp;
+  <a href="#from-1200-to-3401-in-three-days">My story</a> &nbsp; · &nbsp;
+  <a href="#install-on-windows">Installation</a> &nbsp; · &nbsp;
+  <a href="#troubleshooting">Troubleshooting</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Abhishek113212/HexLens/releases/tag/v2.7.1">Release notes</a>
+</p>
 
 ## See Hex Lens in action
 
-![Live Matiks Hex board beside Hex Lens showing 47 stones and highlighting F1 for Pink](./hexlens-matiks.png)
+Hex Lens reads the board from your Matiks tab, mirrors it in Chrome’s side panel and highlights a suggested move in yellow. Pink connects **left to right**. Green connects **top to bottom**.
 
-*In this Matiks game, Hex Lens recommends **F1** for Pink because it creates two winning threats at **K2** and **K3**.*
+![Live Matiks board with Hex Lens highlighting F1 for Pink](./hexlens-matiks.png)
 
-### Reading the recommendation
+**Why F1?** It gives Pink two ways to finish. If Green blocks K2, Pink can play K3. If Green blocks K3, Pink can play K2.
 
-The yellow cell marks the recommended move. In these two manual examples, Pink can win at **F6** and Green must play **F6** to stop Pink.
+<details>
+<summary><strong>Compare two positions where the same cell wins or saves the game</strong></summary>
 
-| Pink · Win in one | Green · Block an immediate win |
+In the first example, F6 completes Pink’s connection. In the second, F6 is Green’s only move to prevent an immediate loss.
+
+| Pink · Win in one | Green · Block the win |
 | :---: | :---: |
-| ![Hex Lens with Pink selected and F6 highlighted to complete the left-to-right connection](./hexlens-pink.png) | ![Hex Lens with Green selected and F6 highlighted to block Pink’s connection](./hexlens-green.png) |
+| ![Pink wins at F6](./hexlens-pink.png) | ![Green blocks at F6](./hexlens-green.png) |
+
+</details>
 
 ## From 1,200 to 3,401 in three days
 
-I used **KataHex recommendations and Auto Play** during my ranked climb on Matiks. In three days, my rating went from **1,200 to 3,401**, a gain of **2,201 points**.
+After a close loss, I kept asking myself *which move did I miss?* I wanted the kind of analysis I’d seen chess players get from their engines, right beside my Hex board.
 
-I started Hex Lens because I loved playing Hex and wanted something like the chess engines I’d seen. I had one question after a close loss. Which move did I miss?
+**Reading the board.** My first challenge was getting the position into Chrome’s side panel before the clock ran down. Then Matiks switched from 9×9 to 11×11. Reworking the scanner and engine gave me a way to study a pattern I kept missing. I’d block one gap, only to watch my opponent finish through another. The F1 screenshot above shows that pattern from the winning side.
 
-The first challenge was getting the board into a side panel before the clock ran down. Then Matiks moved from 9×9 to 11×11, so I had to update the scanner and the engine. Once the panel could follow a game, I could see why some of my blocks came too late. I’d close one gap and my opponent would finish through another. The F1 screenshot above shows the same idea from the winning side.
+**Playing a full game.** I connected KataHex to my GPU for recommendations and built Auto Play to make moves for me. It had to read my colour from the player badge, wait for my turn and recognise the board after a disconnect.
 
-I connected KataHex to my GPU for move recommendations and added Auto Play to make moves for me. Getting it to handle a full game took more work than I expected. It had to read my colour from the badge, wait for my turn and pick up the position again after a disconnect.
+**Rethinking the opening.** Green moves first, but the second player can swap colours after the opening move. When my engine opened at F6, my opponent could claim the centre just by swapping. That’s why version 2.7.1 opens at D6 and takes the swap when the opponent opens at F6.
 
-One rule even changed how I wanted the engine to open. Green moves first, but the second player can swap colours after that move. When Hex Lens opened at F6, my opponent could take the centre stone just by swapping. That’s why version 2.7.1 opens at D6 and takes the swap when the opponent opens at F6.
-
-When I took this screenshot on December 25, 2026, my account was **#1 worldwide on the [Matiks Global Strategy leaderboard](https://matiks.com/leaderboard?tab=GLOBAL&category=STRATEGY)**. The screenshot shows **3,402**, one point above the three-day milestone.
-
-![Matiks Global Strategy leaderboard on December 25, 2026 showing abhishek468 in first place with 3,402 points](./matiks-leaderboard.png)
-
-## Before you start
-
-You need 64-bit Windows and Google Chrome. GPU analysis also requires an OpenCL-compatible GPU and its drivers. You can use basic local analysis without setting up the GPU helper.
+**Reaching the podium.** With KataHex and Auto Play, my rating climbed from 1,200 to 3,401 in three days. By the time I took the screenshot above, my account was first on the global Strategy leaderboard at 3,402.
 
 ## Install on Windows
+
+[**Download the complete Windows ZIP**](https://github.com/Abhishek113212/HexLens/releases/download/v2.7.1/HexLens-2.7.1-Windows-x64.zip) · Includes the extension, KataHex, hex27x3 weights and portable Node.js. GitHub’s **Code → Download ZIP** contains only the source.
+
+You’ll need **64-bit Windows and Chrome**. For GPU search, you’ll also need an OpenCL-compatible GPU and drivers. For basic local analysis, skip steps 4 and 5.
 
 1. **Extract the ZIP.** Right-click the downloaded file, choose **Extract All** and select a permanent location. Open the extracted **HexLens-Windows** folder. You should see **Setup.cmd**, **HexLens** and **Kata** together. Keep them together.
 2. **Open Chrome’s extensions page.** Paste `chrome://extensions` into the address bar and press Enter. Turn on **Developer mode** in the upper right.
@@ -50,6 +69,8 @@ You need 64-bit Windows and Google Chrome. GPU analysis also requires an OpenCL-
 6. **Reload and pin.** Back at `chrome://extensions`, click the circular reload arrow on the Hex Lens card. Open Chrome’s puzzle-piece menu and pin **Hex Lens**.
 
 ## Run your first analysis
+
+> Use move assistance and automation only where permitted.
 
 1. Open a Matiks Hex board where assistance is allowed. Keep the entire dark 11×11 board visible.
 2. Click the **Hex Lens** toolbar icon on that tab. Select **Pink** or **Green** to match the badge beside your name.
@@ -92,4 +113,4 @@ Run these offline checks from the root with Node.js.
     node recovery-test.cjs
     node duel-test.cjs
 
-The experimental-wasm folder contains the alternative 3.1 panel. Its helper uses Kata/host.cjs, search.mjs and network.mjs. It requires a separate ONNX Runtime Web distribution in Kata/runtime-web and a converted model at Kata/hex.onnx. Use Kata/register.ps1 with -ExtensionId and -Wasm for that panel. Run node pair-test.cjs experimental-wasm to test its bridge logic.
+The `experimental-wasm` folder contains the alternative 3.1 panel. Its helper uses Kata/host.cjs, search.mjs and network.mjs. It requires a separate ONNX Runtime Web distribution in Kata/runtime-web and a converted model at Kata/hex.onnx. Use Kata/register.ps1 with -ExtensionId and -Wasm for that panel. Run node pair-test.cjs experimental-wasm to test its bridge logic.
