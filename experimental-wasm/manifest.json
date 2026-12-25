@@ -1,0 +1,24 @@
+{
+ "manifest_version":3,"name":"Hex Lens","version":"3.1.0",
+ "description":"Local 11x11 Hex move analysis for the Matiks dark board.",
+ "permissions":["sidePanel","activeTab","nativeMessaging","scripting"],
+ "action":{"default_title":"Open Hex Lens"},
+ "background":{"service_worker":"open.js"},
+ "side_panel":{"default_path":"panel.html"}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

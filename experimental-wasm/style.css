@@ -1,0 +1,33 @@
+:root{color-scheme:dark;--pink:#fa609f;--green:#b6f76c}
+body{background:#111418;color:#eff3f7;font:14px "Segoe UI",sans-serif;margin:0 auto;padding:16px;max-width:420px}
+header,section,article{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:21px;margin:0 0 18px}
+small{font:600 11px "Segoe UI";letter-spacing:1.3px;color:#a6b3c2}
+button{cursor:pointer;font:600 14px "Segoe UI";border:1px solid #39414a;background:#21272e;color:inherit;border-radius:10px;flex:1;padding:9px}
+button:hover{filter:brightness(1.3)}
+#scan{background:#c0eaff;color:#10161e}
+label{white-space:nowrap}
+input{accent-color:#b4e4ff}
+p,footer{font-size:13px;color:#b5c0ce;line-height:1.5}
+#pink{color:var(--pink)}#green{color:var(--green)}
+button[aria-pressed=true]{border-color:currentColor;background:#323641}
+article{justify-content:flex-start;background:#20262e;border-radius:14px;padding:12px;margin-top:14px;gap:16px}
+b{font-size:32px;text-align:center;min-width:58px;color:#ffe398}
+#reason{margin-top:4px}
+main{position:relative;aspect-ratio:10.5/16.8;margin:12px auto;width:min(100%,31vh);min-width:190px;container-type:inline-size}
+.cell{position:absolute;transform:translate(-50%,-50%);width:10.5%;aspect-ratio:1.155;clip-path:polygon(0 50%,25% 0,75% 0,100% 50%,75% 100%,25% 100%);border:0;padding:0;background:#323b46;color:#101419;font-size:3.6cqw}
+.cell:focus-visible{background:white}
+.t1{background:var(--pink)}.t2{background:var(--green)}
+.pick{background:#ffe398}
+span{position:absolute;transform:translate(-50%,-50%);font:600 3.25cqw "Segoe UI";color:#adb8c6}
+footer{text-align:center;margin:12px 0}
+#sides{margin-bottom:10px}
+#pink[aria-pressed=true]{background:var(--pink);color:#14171b}
+#green[aria-pressed=true]{background:var(--green);color:#14171b}
+section{gap:6px}
+button{padding:9px 4px}
+#status{min-height:20px}
+main{width:min(100%,29vh)}
+#play{margin-top:9px}
+#play[aria-pressed=true]{background:#ffe398;color:#17191e}
+#playInfo{font-size:13px;color:#ffe398;margin-top:5px}
