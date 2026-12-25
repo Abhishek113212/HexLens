@@ -6,6 +6,20 @@ Hex Lens reads an 11×11 Matiks Hex board and suggests moves in a Chrome side pa
 
 **Choose the download above for a complete installation.** It includes the Chrome extension, KataHex OpenCL engine, hex27x3 model weights and portable Node.js. GitHub’s green **Code → Download ZIP** button downloads source code only.
 
+## See Hex Lens in action
+
+![Full-window demo with an 11×11 practice board on the left and the Hex Lens panel recommending F6 on the right](./hexlens-window.png)
+
+*Full-window demo using a local practice board and the Hex Lens 2.7.1 panel in manual mode.*
+
+### Reading the recommendation
+
+The yellow cell marks the recommended move. In these two manual examples, Pink can win at **F6** and Green must play **F6** to stop Pink.
+
+| Pink · Win in one | Green · Block an immediate win |
+| :---: | :---: |
+| ![Hex Lens with Pink selected and F6 highlighted to complete the left-to-right connection](./hexlens-pink.png) | ![Hex Lens with Green selected and F6 highlighted to block Pink’s connection](./hexlens-green.png) |
+
 ## Before you start
 
 You need 64-bit Windows and Google Chrome. GPU analysis also requires an OpenCL-compatible GPU and its drivers. You can use basic local analysis without setting up the GPU helper.
