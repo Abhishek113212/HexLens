@@ -1,30 +1,57 @@
 # Hex Lens
 
-Hex Lens is a Windows Chrome side panel for studying 11×11 Hex. It reads the visible Matiks dark board, shows the position and suggests moves. Pink connects left to right. Green connects top to bottom.
+[**Download Hex Lens 2.7.1 for Windows x64 (139 MB)**](https://github.com/Abhishek113212/HexLens/releases/download/v2.7.1/HexLens-2.7.1-Windows-x64.zip) · [Release notes](https://github.com/Abhishek113212/HexLens/releases/tag/v2.7.1)
 
-The main extension is version 2.7.1. It opens at D6 and can swap colours after an opponent opens at F6. Auto Play can click moves and request another duel. Leave it off for analysis and use assistance only where permitted.
+Hex Lens reads an 11×11 Matiks Hex board and suggests moves in a Chrome side panel. Pink connects left to right. Green connects top to bottom. Use move assistance and automation only where permitted.
 
-## Start with local analysis
+**Choose the download above for a complete installation.** It includes the Chrome extension, KataHex OpenCL engine, hex27x3 model weights and portable Node.js. GitHub’s green **Code → Download ZIP** button downloads source code only.
 
-1. Download or clone this repository. Open chrome://extensions and enable Developer mode.
-2. Click **Load unpacked** and select the **HexLens** subfolder. Pin Hex Lens.
-3. Open the side panel on a visible board. Select your colour and scan, or pause scanning to edit cells. The local JavaScript engine works without the GPU helper.
+## Before you start
 
-## Optional GPU search
+You need 64-bit Windows and Google Chrome. GPU analysis also requires an OpenCL-compatible GPU and its drivers. You can use basic local analysis without setting up the GPU helper.
 
-Install [Node.js](https://nodejs.org/) on Windows and use a GPU with OpenCL support. Obtain a compatible [KataHex build and model](https://github.com/hzyhhzy/KataGo/releases/tag/Hex_20240908) separately. This project does not distribute the external binaries or weights. Keep Windows protections enabled. If the executable is blocked, use local analysis.
+## Install on Windows
 
-- Put the OpenCL executable at Kata/engine/hex13x_opencl.exe with its required libraries alongside it.
-- Put the compressed model at Kata/weights/hex27x3.bin.gz.
-- Copy the extension ID from chrome://extensions. From the repository root in PowerShell run the following command with your ID.
+1. **Extract the ZIP.** Right-click the downloaded file, choose **Extract All** and select a permanent location. Open the extracted **HexLens-Windows** folder. You should see **Setup.cmd**, **HexLens** and **Kata** together. Keep them together.
+2. **Open Chrome’s extensions page.** Paste `chrome://extensions` into the address bar and press Enter. Turn on **Developer mode** in the upper right.
+3. **Load the extension.** Click **Load unpacked**. Select the inner **HexLens** folder containing `manifest.json`. The Hex Lens card should appear.
+4. **Copy the extension ID.** On the Hex Lens card, copy the 32 lowercase letters after **ID**. If needed, click **Details** to find it.
+5. **Connect KataHex.** In the outer **HexLens-Windows** folder, double-click **Setup.cmd**. Paste the ID into the prompt and press Enter. Wait for **Registered**. This replaces the current Windows user’s `com.hexlens.kata` Chrome registration. Skip this step for basic local analysis.
+6. **Reload and pin.** Back at `chrome://extensions`, click the circular reload arrow on the Hex Lens card. Open Chrome’s puzzle-piece menu and pin **Hex Lens**.
 
-    .\Kata\register.ps1 -ExtensionId YOUR_EXTENSION_ID
+## Run your first analysis
 
-This writes a launcher and a native messaging manifest in Kata and sets the current user's Chrome host registration for com.hexlens.kata. It replaces any previous registration for that name. Register again after moving the folder. Reload the extension and reopen the panel. GPU startup can take a minute. Look for **KataHex · neural search**. Local fallback indicates that the native result was unavailable or rejected.
+1. Open a Matiks Hex board where assistance is allowed. Keep the entire dark 11×11 board visible.
+2. Click the **Hex Lens** toolbar icon on that tab. Select **Pink** or **Green** to match the badge beside your name.
+3. Leave **Auto scan** enabled or click **Scan now**. Check that the side panel matches the board. To set up a practice position manually, pause Auto scan and click cells to cycle their colours.
+4. Look for a highlighted coordinate when it is your turn. **KataHex · neural search** confirms the GPU engine supplied that move. Opening rules and immediate tactical moves can appear instead. Suggestions are estimates.
 
-To uninstall, remove the extension and its registration under HKCU\Software\Google\Chrome\NativeMessagingHosts\com.hexlens.kata if it still points to this copy.
+> **First launch can take several minutes.** KataHex tunes OpenCL for your GPU. Our first test on Intel UHD Graphics took about seven minutes. Keep the panel open while it initializes.
+
+**Auto Play** starts off. In games that permit automation, keep the player badge visible and use the toolbar icon for direct capture. Click **Auto Play** to start or stop. Leave **New duel after every game** unchecked unless you want to keep playing. **Share tab** supports analysis only.
+
+## Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| Chrome cannot find the manifest | Extract the ZIP first and select the inner `HexLens` folder. |
+| Setup.cmd is missing | Use the Windows download at the top of this page. If Windows hides extensions, look for **Setup** in the outer folder. |
+| Waiting for a board | Keep Matiks in the foreground, click the extension icon and fit the entire board on screen. For analysis, try **Share tab** and select only the game tab. |
+| Local fallback persists | After initial tuning, check the extension ID, run **Setup.cmd** again and reload the extension. Confirm your graphics driver supports OpenCL. |
+| Windows blocks the unsigned engine | Keep security protections enabled. Use basic local analysis if the GPU helper cannot start. |
+| You moved the folder | Load the extension from its new location and repeat setup with the current ID. |
+
+## Privacy and removal
+
+The local helper receives board positions and the selected colour. To uninstall, remove Hex Lens from Chrome. If the registry key `HKCU\Software\Google\Chrome\NativeMessagingHosts\com.hexlens.kata` still points to this installation, remove that registration before deleting the extracted folder.
+
+## Credits
+
+[KataHex and hex27x3 weights](https://github.com/hzyhhzy/KataGomo_fork/releases/tag/Hex_20240812) by HZY (hzyhhzy), based on [KataGo](https://github.com/lightvector/KataGo) by David Wu (lightvector) and contributors. [Node.js](https://nodejs.org/) by the Node.js contributors. See the Windows package’s **Notices** folder for upstream notices.
 
 ## Development
+
+For a source checkout, install Node.js separately. The local JavaScript engine works directly from the HexLens folder. For GPU search, use the Windows package above.
 
 Run these offline checks from the root with Node.js.
 
@@ -35,6 +62,4 @@ Run these offline checks from the root with Node.js.
     node recovery-test.cjs
     node duel-test.cjs
 
-The experimental-wasm folder contains the alternative 3.1 panel. Its helper uses Kata/host.cjs, search.mjs and network.mjs. It requires a separate ONNX Runtime Web distribution in Kata/runtime-web and a converted model at Kata/hex.onnx. Register that panel's ID with the -Wasm switch instead of the GPU configuration. Run node pair-test.cjs experimental-wasm to test its bridge logic.
-
-The scanner processes visible frames locally. The native helper receives board positions and colour. Do not publish screenshots, generated host files or machine logs with bug reports.
+The experimental-wasm folder contains the alternative 3.1 panel. Its helper uses Kata/host.cjs, search.mjs and network.mjs. It requires a separate ONNX Runtime Web distribution in Kata/runtime-web and a converted model at Kata/hex.onnx. Use Kata/register.ps1 with -ExtensionId and -Wasm for that panel. Run node pair-test.cjs experimental-wasm to test its bridge logic.
