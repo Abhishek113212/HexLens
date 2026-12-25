@@ -1,0 +1,13 @@
+*.log
+*.zip
+*.7z
+*.exe
+*.dll
+*.onnx
+.env*
+Kata/host.json
+Kata/start.cmd
+Kata/engine/
+Kata/weights/
+Kata/runtime*/
+node_modules/
